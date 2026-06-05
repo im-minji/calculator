@@ -1,73 +1,35 @@
-# React + TypeScript + Vite
+# 계산기
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+아이폰 기본 계산기를 본뜬 React 웹 계산기.
 
-Currently, two official plugins are available:
+현재 1단계: 숫자 버튼 입력이 디스플레이에 표시되고(최대 9자리), AC로 초기화됩니다.
+사칙연산 등 계산 기능과 디자인 다듬기는 이후 단계에서 진행 예정.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 기술 스택
 
-## React Compiler
+- React 19 + TypeScript
+- Vite (개발 서버 / 빌드)
+- Vitest + React Testing Library (테스트)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 명령어
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install      # 의존성 설치
+npm run dev      # 개발 서버 (http://localhost:5173)
+npm test         # 테스트 실행
+npm run build    # 프로덕션 빌드
+npm run lint     # 린트
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 구조
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── App.tsx        # 디스플레이 상태 보유, 버튼 클릭 핸들링
+├── Display.tsx    # 현재 입력값 표시
+├── Button.tsx     # 버튼 1개 (variant/wide 스타일 클래스)
+├── buttons.ts     # 아이폰 계산기 버튼 배치 데이터
+└── App.css        # 그리드 레이아웃
+```
+
+설계 문서: `docs/superpowers/specs/`, 구현 계획: `docs/superpowers/plans/`
