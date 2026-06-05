@@ -1,0 +1,52 @@
+.calculator {
+  width: 320px;
+  margin: 40px auto;
+}
+
+.display {
+  color: #fff;
+  font-size: 56px;
+  font-weight: 300;
+  text-align: right;
+  padding: 16px 20px 8px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 10px;
+}
+
+.button {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.button.digit {
+  background: #333;
+  color: #fff;
+}
+
+.button.operator {
+  background: #f90;
+  color: #fff;
+}
+
+.button.function {
+  background: #a5a5a5;
+  color: #000;
+}
+
+.button.wide {
+  grid-column: span 2;
+  aspect-ratio: auto;
+  border-radius: 36px;
+  text-align: left;
+  padding-left: 28px;
+}
